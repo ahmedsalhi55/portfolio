@@ -40,7 +40,7 @@ export const profile = {
   level: 'Junior · Generalist',
   // your city / country (leave '' to hide)
   location: '',
-  /** put your photo at public/me.jpg — until then a monogram is shown */
+  /** your photo in public/ — a monogram is shown if the file is missing */
   photo: '/me.jpg',
   tagline: 'I build things end to end, from satellite data and AI models to the app in a farmer’s hand.',
   bio: [
