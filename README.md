@@ -15,8 +15,8 @@ The whole site is a floating motherboard. Every component on the board is a sect
 | Component | Section | What you can do |
 | --- | --- | --- |
 | 🖥️ BIOS POST screen | Intro | Boot with or without sound, or skip straight to a plain résumé |
-| 🧠 **U1 · CPU** + cooler | About | Read my bio as a component *datasheet*: pin diagram, "absolute maximum ratings", die photo |
-| 📺 **LCD1 · TFT display** | About | A little screen wired to the board, showing my photo |
+| 🧠 **U1 · CPU** + cooler | About | Read my bio as a component *datasheet*: pin diagram, "absolute maximum ratings", die photo (my portrait) |
+| 📺 **LCD1 · TFT display** | AgriSmart | A little portrait TFT wired to the board, showing our SmartSDG podium photo. Click it to open AgriSmart |
 | 🎴 **PCIe expansion cards** | Projects | Each card is a project. Click one and it slides out of its slot |
 | 🧱 **STACK** pad | Skills | Play **Stack Overflow**: every block is one of my skills |
 | 💾 **RAM sticks** | Journey | My timeline, rendered as `git log` |
@@ -113,7 +113,7 @@ npm run preview    # serve the production build
 ## Make it yours
 
 Everything personal lives in **[`src/content/profile.ts`](src/content/profile.ts)**: name, bio, skills, projects (with card colours, status and awards), journey and contact links.
-The photo is `public/me.jpg`; if it's missing, a monogram is shown instead.
+The portrait is `public/me.jpg` (`photo`) and the TFT screen shows `public/smartsdg.jpg` (`screenPhoto`, 4:5 portrait). If a file is missing, a monogram is shown instead.
 To add a downloadable CV, put `cv.pdf` in `public/` and set `contact.cv: '/cv.pdf'`.
 
 ## Deploy

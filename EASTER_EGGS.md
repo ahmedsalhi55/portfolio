@@ -109,7 +109,7 @@ Zoom in. The silkscreen has opinions:
 - An orange **QC PASSED** sticker
 - `AHMED.SYS · MB-2026 · REV 2.0 · JUNIOR · GENERALIST · DESIGNED & ASSEMBLED BY AHMED SALHI`
 - The analyzer screen shows live logic waveforms
-- The TFT display glitches every few seconds, like a real cheap module
+- The portrait TFT display (a 1.8" ST7735, 128×160) shows our SmartSDG podium photo, glitches every few seconds like a real cheap module, and opens AgriSmart when clicked
 - The AgriSmart card wears a **silver medal** 🥈
 
 ## 📄 The About datasheet

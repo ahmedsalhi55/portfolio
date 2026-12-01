@@ -8,24 +8,25 @@ import { FONT_MONO_BOLD, Hotspot } from './Common'
 import { useStore } from '../../store'
 import { profile } from '../../content/profile'
 
-const SCREEN_W = 1.16
-const SCREEN_H = 0.87
+// a 1.8" ST7735 panel is natively portrait: 128 × 160 (4:5)
+const SCREEN_W = 0.8
+const SCREEN_H = 1.0
 
 /** monogram "no signal" card, used until public/me.jpg exists */
 function fallbackTexture() {
   const c = document.createElement('canvas')
-  c.width = 512
-  c.height = 384
+  c.width = 384
+  c.height = 480
   const g = c.getContext('2d')!
   const grd = g.createLinearGradient(0, 0, 512, 384)
   grd.addColorStop(0, '#0d2a3a')
   grd.addColorStop(1, '#14171f')
   g.fillStyle = grd
-  g.fillRect(0, 0, 512, 384)
+  g.fillRect(0, 0, 384, 480)
   // colour bars on top, like a test card
   ;['#ff6a3d', '#ffc23d', '#3fb27f', '#3de0ff', '#2f8cff', '#7c5cff'].forEach((col, i) => {
     g.fillStyle = col
-    g.fillRect(i * (512 / 6), 0, 512 / 6, 26)
+    g.fillRect(i * (384 / 6), 0, 384 / 6, 26)
   })
   const initials = profile.name
     .split(/\s+/)
@@ -36,10 +37,10 @@ function fallbackTexture() {
   g.font = '800 150px "JetBrains Mono", monospace'
   g.textAlign = 'center'
   g.textBaseline = 'middle'
-  g.fillText(initials, 256, 200)
-  g.font = '600 26px "JetBrains Mono", monospace'
+  g.fillText(initials, 192, 230)
+  g.font = '600 24px "JetBrains Mono", monospace'
   g.fillStyle = '#7ff0ff'
-  g.fillText('NO SIGNAL · photo loading…', 256, 330)
+  g.fillText('NO SIGNAL', 192, 400)
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   return t
@@ -50,10 +51,11 @@ function usePhoto() {
   const fallback = useMemo(fallbackTexture, [])
   const [tex, setTex] = useState<THREE.Texture>(fallback)
   useEffect(() => {
-    if (!profile.photo) return
+    const src = profile.screenPhoto || profile.photo
+    if (!src) return
     let alive = true
     new THREE.TextureLoader().load(
-      profile.photo,
+      src,
       (t) => {
         if (!alive) return
         t.colorSpace = THREE.SRGBColorSpace
@@ -98,6 +100,7 @@ const scanMat = (() => {
 /** A little TFT display module wired to the board, showing the owner's photo */
 export function Display() {
   const go = useStore((s) => s.go)
+  const selectProject = useStore((s) => s.selectProject)
   const tex = usePhoto()
   const screen = useRef<THREE.MeshBasicMaterial>(null)
   const glitch = useRef(0)
@@ -113,37 +116,47 @@ export function Display() {
   })
 
   return (
-    <Hotspot id="display" label="LCD1 · TFT display" sub="That's me — About" position={POS.display.toArray()} labelY={1.55} onSelect={() => go('about')}>
+    <Hotspot
+      id="display"
+      label="LCD1 · TFT display"
+      sub="SmartSDG 🥈 — open AgriSmart"
+      position={POS.display.toArray()}
+      labelY={1.75}
+      onSelect={() => {
+        go('projects')
+        selectProject('agrismart')
+      }}
+    >
       {/* header pins */}
-      <mesh position={[0, 0.05, 0.32]} material={M.plasticBlack} castShadow>
-        <boxGeometry args={[0.9, 0.1, 0.12]} />
+      <mesh position={[0, 0.05, 0.3]} material={M.plasticBlack} castShadow>
+        <boxGeometry args={[0.66, 0.1, 0.12]} />
       </mesh>
-      {/* tilted module so it faces the camera */}
-      <group position={[0, 0.12, 0.25]} rotation-x={-0.42}>
+      {/* tilted portrait module so it faces the camera */}
+      <group position={[0, 0.12, 0.24]} rotation-x={-0.36}>
         {/* blue breakout PCB */}
-        <RoundedBox args={[1.42, 1.18, 0.05]} radius={0.03} position={[0, 0.62, 0]} castShadow receiveShadow>
+        <RoundedBox args={[1.0, 1.42, 0.05]} radius={0.03} position={[0, 0.74, 0]} castShadow receiveShadow>
           <meshStandardMaterial color="#1b4fa8" roughness={0.55} />
         </RoundedBox>
         {/* bezel */}
-        <RoundedBox args={[1.26, 0.97, 0.05]} radius={0.02} position={[0, 0.64, 0.03]} castShadow>
+        <RoundedBox args={[0.9, 1.1, 0.05]} radius={0.02} position={[0, 0.82, 0.03]} castShadow>
           <meshStandardMaterial color="#0b0c10" roughness={0.4} />
         </RoundedBox>
         {/* the screen */}
-        <mesh position={[0, 0.64, 0.058]}>
+        <mesh position={[0, 0.82, 0.058]}>
           <planeGeometry args={[SCREEN_W, SCREEN_H]} />
           <meshBasicMaterial ref={screen} map={tex} toneMapped={false} />
         </mesh>
-        <mesh position={[0, 0.64, 0.06]} material={scanMat}>
+        <mesh position={[0, 0.82, 0.06]} material={scanMat}>
           <planeGeometry args={[SCREEN_W, SCREEN_H]} />
         </mesh>
         {/* legs */}
-        {[-0.5, 0.5].map((x) => (
+        {[-0.34, 0.34].map((x) => (
           <mesh key={x} position={[x, 0.05, -0.02]} material={M.silver}>
             <boxGeometry args={[0.05, 0.14, 0.05]} />
           </mesh>
         ))}
-        <Text font={FONT_MONO_BOLD} fontSize={0.055} color="#d6e4ff" position={[-0.6, 0.09, 0.03]} anchorX="left" anchorY="middle">
-          {'TFT 1.8" · ST7735 · ME.JPG'}
+        <Text font={FONT_MONO_BOLD} fontSize={0.05} color="#d6e4ff" position={[0, 0.16, 0.03]} anchorX="center" anchorY="middle">
+          {'TFT 1.8" · ST7735 · 128×160'}
         </Text>
       </group>
     </Hotspot>

@@ -42,6 +42,8 @@ export const profile = {
   location: '',
   /** your photo in public/ — a monogram is shown if the file is missing */
   photo: '/me.jpg',
+  /** shown on the little TFT screen on the board (4:5 portrait, e.g. 512×640) */
+  screenPhoto: '/smartsdg.jpg',
   tagline: 'I build things end to end, from satellite data and AI models to the app in a farmer’s hand.',
   bio: [
     "I'm a junior software engineer who likes owning the whole stack: mobile and web front-ends, APIs and databases, ML inference services, and the LLM agents that tie them together.",
@@ -136,9 +138,9 @@ export const profile = {
     // newest first — each of the 4 RAM sticks holds one entry
     {
       date: 'Nov 2026',
-      title: '2nd place: SmartSDG Hackathon',
-      place: 'with AgriSmart',
-      description: 'AI + satellite + data. Pitched "the satellite sees, the farmer confirms": Sentinel-2 anomalies confirmed by farmer photos, with AI suggestions kept apart from ground truth.',
+      title: '2nd place: SmartSDG Tunisia National Hackathon',
+      place: 'City of Sciences, Tunis · team AgriSmart',
+      description: 'AI & satellite data for the Sustainable Development Goals (24–25 Nov 2026). Pitched "the satellite sees, the farmer confirms": Sentinel-2 anomalies confirmed by farmer photos, with AI suggestions kept apart from ground truth.',
       kind: 'award',
     },
     {
